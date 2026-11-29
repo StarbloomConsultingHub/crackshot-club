@@ -45,7 +45,11 @@ When adding a public HTML page, include its canonical and page metadata, add the
 
 ## Release and verification
 
-Merge the reviewed PR to `main` when ready to publish. For the existing Vercel Git integration this starts a production deployment. This repository change does not itself submit URLs to search-engine accounts.
+Treat every merge or push to `main` as a production release request, and merge the reviewed PR only when ready to publish. The project's existing **Ignored Build Step** canceled the automatic preview during this change. That project setting is not changed by this PR, so do not assume a successful Git push means a deployment reached `READY`.
+
+If Vercel cancels the intended release with **Canceled by Ignored Build Step**, select the deployment for the new reviewed `main` commit, choose **Redeploy**, and uncheck **Use project's Ignore Build Step** for that deployment. Confirm the intended project, commit and **Production** environment before releasing. Do not redeploy an older ready commit, which would omit the fix. This is a one-deployment choice; the standing project rule can remain in place. A manual preview is a separate test and does not release the custom domain.
+
+This repository change does not itself submit URLs to search-engine accounts.
 
 After the deployment is ready, check the public domain, not just its `vercel.app` deployment URL:
 
@@ -68,6 +72,7 @@ Once the release is verified, submit `https://22crackshot.com/sitemap.xml` in th
 
 - [Vercel header and host conditions](https://vercel.com/docs/project-configuration/vercel-json#headers)
 - [Vercel preview indexing behavior](https://vercel.com/docs/deployments/environments#are-vercel-preview-deployments-indexed-by-search-engines)
+- [Vercel Ignored Build Step and redeploy options](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)
 - [Google technical requirements](https://developers.google.com/search/docs/essentials/technical)
 - [Google robots meta and HTTP headers](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
 - [Google canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
