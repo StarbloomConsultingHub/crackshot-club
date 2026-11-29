@@ -1,0 +1,35 @@
+# 22 Crack Shot
+
+> 22 Crack Shot is an informal club for smoothbore rimfire enthusiasts aged 18 and older. The site brings together collecting, the history of small smoothbores and shooting galleries, club activities, and original browser games.
+
+The canonical website is https://22crackshot.com/. The historical halls and atlas link to their sources. The club is independent of the manufacturers discussed on its pages. The browser arcade contains digital games; it is separate from the club's real-world activities.
+
+## Club
+
+- [Home](https://22crackshot.com/): Club introduction and links to activities and historical collections.
+- [Join the club](https://22crackshot.com/join): Free membership and the moderated club noticeboard.
+- [Support the collection](https://22crackshot.com/sponsor): How modest sponsorship can help cover the club's hosting costs and keep the Halls and arcade free.
+- [Club rules](https://22crackshot.com/rules): Participation and conduct rules.
+- [Safety](https://22crackshot.com/safety): Safety considerations and the site's limits as an informal hobby resource.
+- [Pull the Sleeve](https://22crackshot.com/pull-the-sleeve): The club's cracker challenge and the Short Stack format.
+
+## History and collections
+
+- [Midway history](https://22crackshot.com/about): An introduction to Stevens Crack Shot, Mo-Skeet-O, Mossberg Targo, and carnival shooting galleries.
+- [Smoothbore Hall](https://22crackshot.com/hall): Sourced exhibits about smoothbore rimfire firearms and their history.
+- [Gallery Games Hall](https://22crackshot.com/gallery-hall): Sourced exhibits about shooting galleries, mechanical targets, and electronic gallery games.
+- [Gallery Games Atlas](https://22crackshot.com/gallery-atlas): A historical map of gallery-game makers, attractions, and museum records, with sources and approximate localities.
+
+## Arcade
+
+- [Arcade](https://22crackshot.com/games): The entry page for Crack Shot, a digital thrown-cracker game, and Gallery Row, a digital carnival shooting-gallery game. Visitors confirm the club's age requirement before entering either game.
+
+## Resources
+
+- [Designs and targets](https://22crackshot.com/designs): Printable club scorecards, targets, and the design collection.
+- [Gear](https://22crackshot.com/gear): An overview of equipment discussed by the club.
+- [Sitemap](https://22crackshot.com/sitemap.xml): Canonical public page URLs.
+
+## Optional
+
+- [Source repository](https://github.com/StarbloomConsultingHub/crackshot-club): Site code, contribution guidance, and licensing. Site code is MIT licensed; club designs and targets use CC BY-NC-SA 4.0. Club branding is excluded from those licenses.
