@@ -28,6 +28,10 @@ The Gallery Games Atlas basemap (`site/assets/atlas-states.svg`) uses the [U.S. 
 
 The Join page uses a small Vercel Function for member passes and moderated notes. [Clubhouse setup, editorial review, and local tests](docs/clubhouse.md).
 
+## Search and AI discovery
+
+Public pages use canonical URLs under `https://22crackshot.com`, a sitemap, a curated `llms.txt`, and page metadata. Production pages are indexable; other hosts and API responses retain `noindex`. [Discovery configuration, checks, and release verification](docs/search-discovery.md).
+
 ## Running the site locally
 
 ```sh
