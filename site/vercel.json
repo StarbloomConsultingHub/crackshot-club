@@ -1,4 +1,5 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
@@ -21,7 +22,27 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": { "eq": "22crackshot.com" }
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
@@ -30,6 +51,12 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": { "eq": "www.22crackshot.com" } }],
+      "destination": "https://22crackshot.com/:path*",
+      "permanent": true
+    },
     {
       "source": "/cracker-count",
       "destination": "/pull-the-sleeve",

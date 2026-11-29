@@ -9,6 +9,7 @@ An informal club for smoothbore rimfire enthusiasts (18+), reviving backyard .22
 | `site/` | The club website (plain HTML/CSS, no build step), deployed on Vercel | MIT ([LICENSE](LICENSE)) |
 | `designs/` | 3D-printable traps, cracker rails, stands, holders, score boards | CC BY-NC-SA 4.0 ([LICENSE-DESIGNS.txt](LICENSE-DESIGNS.txt)) |
 | `targets/` | Printable Letter-size PDF targets and Pull the Sleeve / Short Stack score cards | CC BY-NC-SA 4.0 |
+| `research/` | Sourced research notes behind site content (hall audits, challenge counts, costs). Not deployed. See [research/README.md](research/README.md) | MIT ([LICENSE](LICENSE)) |
 
 The 22 Crack Shot name, logos, and cracker mark are club branding and are **not** covered by either license; please don't use them on merchandise.
 
@@ -27,6 +28,18 @@ The Gallery Games Atlas basemap (`site/assets/atlas-states.svg`) uses the [U.S. 
 ## Free membership and club noticeboard
 
 The Join page uses a small Vercel Function for member passes and moderated notes. [Clubhouse setup, editorial review, and local tests](docs/clubhouse.md).
+
+## Search and AI discovery
+
+Public pages use canonical URLs under `https://22crackshot.com`, a sitemap, a curated `llms.txt`, and page metadata. Production pages are indexable; other hosts and API responses retain `noindex`. [Discovery configuration, checks, and release verification](docs/search-discovery.md).
+
+## Sponsorship
+
+The shared sponsor panel supports dated campaigns and optional anonymous impression totals. No paid campaign is enabled by default. See [configuration and reporting](docs/sponsorship.md) and the [sponsor brief](docs/sponsor-brief.md). The public introduction is at `/sponsor`.
+
+## Website monitoring
+
+[Monitoring dashboards, costs, privacy controls and activation](docs/monitoring.md). The production loader supports free Speed Insights. Metered visitor analytics stays off until approved. Local previews do not send measurement data.
 
 ## Running the site locally
 
