@@ -9,17 +9,17 @@ backs: site/hall.html, site/assets/halls/smoothbore.json
 
 > **Reviewed and superseded:** Read [the verification and implementation decisions](verification-2026-11.md) before using this original audit. Several confidence labels and proposed corrections below were overturned by factory evidence. This file preserves the initial research record.
 
-Prepared Fri Nov 20, 2026 (ET) for Darren's question: *"Are you sure we have covered every production model smoothbore .22 rifle ever made?"*
+Question (Nov 20, 2026): have we covered every production smoothbore .22 rifle?
 Research only; no site content was changed by this audit. The inventory was read from `origin/main` @ `0efc149` (`site/assets/halls/smoothbore.json`, `site/hall.html`, `site/gallery-hall.html`, `site/gallery-atlas.html`).
 
-**Short answer:** No. The hall covers the core factory guns well: the Stevens boys' rifles, Mo-Skeet-O Remington and Winchester, Targo, the 572SB, the Nylon 10 SB, the 25MG and the Henry. But it misses at least **6 confirmed factory .22 smoothbores**, has **4 likely ones** to chase, and has one factual claim that's wrong: the hall says the Henry is "the only smoothbore .22 in current production that we know of," but Savage's Mark I-G Smooth Bore was still being sold new in 2025–26.
+**Answer:** No. The hall covers the core factory guns well: the Stevens boys' rifles, Mo-Skeet-O Remington and Winchester, Targo, the 572SB, the Nylon 10 SB, the 25MG and the Henry. But it misses at least **6 confirmed factory .22 smoothbores**, has **4 likely ones** to chase, and has one factual claim that's wrong: the hall says the Henry is "the only smoothbore .22 in current production that we know of," but Savage's Mark I-G Smooth Bore was still being sold new in 2025–26.
 
 ## Confidence labels
 - **Confirmed**: printed in a factory catalog or price guide (Standard Catalog, Gun Digest/Blue Book), on a manufacturer page, or in an auction lot with a factory barrel marking.
 - **Likely**: several independent owner or forum reports with matching factory markings, but no catalog page found yet.
 - **Rumor**: a single mention, or the evidence points to a conversion or a shot-out bore.
 
-## Collector tier key (suggested; Darren collects on a budget)
+## Collector tier key (suggested; collecting on a budget)
 | Tier | Rough street money | Meaning |
 |---|---|---|
 | **Holy Grail** | $1,500+ or a handful known | Museum or auction-only. Display piece. |

@@ -41,7 +41,7 @@ git diff --check origin/main...HEAD
 
 The `Site checks` GitHub Actions workflow runs the discovery and membership checks on pull requests and main-branch pushes. It does not deploy or merge anything. The tests exercise the production/preview header policy, crawler permissions, canonical/sitemap consistency, structured data, and reference links. They use no hosted database or credentials.
 
-When adding a public HTML page, include its canonical and page metadata, add the same canonical URL to the sitemap, and add an appropriate reference to `llms.txt`. Run the checks before merging. Keep private/user-specific API output out of these files. For content changes, follow the desktop/mobile checks in `AGENTS.md` as well.
+When adding a public HTML page, include its canonical and page metadata, add the same canonical URL to the sitemap, and add an appropriate reference to `llms.txt`. Run the checks before merging. Keep private/user-specific API output out of these files. For content changes, follow the desktop/mobile checks in [releasing.md](releasing.md) as well.
 
 ## Release and verification
 

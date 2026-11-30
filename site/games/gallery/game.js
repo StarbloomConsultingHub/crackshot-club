@@ -342,6 +342,6 @@ function drawBanner(){
 
 CS.loop(function(dt){update(dt);draw()});
 titleScreen();
-/* tiny hook for automated smoke tests */
+// smoke-test hook
 window.__game={state:g,rows:rows,L:L,bells:bells,get plate(){return plate},fire:function(x,y){return fire({x:x,y:y},false)}};
 })();

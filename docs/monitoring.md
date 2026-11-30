@@ -42,7 +42,7 @@ Vercel page-view totals are estimates affected by browser privacy settings, bloc
 
 1. Keep this work on its branch until the applicable repository checks pass. Respect the existing deployment policy: do not assume a Git push is harmless, do not unpause or deploy as part of analytics setup.
 2. Free Speed Insights is ready in the code. Keep the project on its free tier; do not select Upgrade/Plus. It starts collecting only after an authorized production release.
-3. For visitor reports, first obtain the owner's approval for metered Web Analytics. Then enable **Analytics → Enable** for `crackshot-club` (not a Plus upgrade), set `WEB_ANALYTICS_ENABLED = true` in the loader, rerun the checks, and include the change in the authorized release. Update this status note when activated.
+3. For visitor reports, decide whether metered Web Analytics is worth paying for. Then enable **Analytics → Enable** for `crackshot-club` (not a Plus upgrade), set `WEB_ANALYTICS_ENABLED = true` in the loader, rerun the checks, and include the change in the authorized release. Update this status note when activated.
 4. After the authorized deployment, visit a public page on the custom domain with measurement allowed. Check the browser Network panel for successful same-origin script and measurement requests. Confirm the dashboard leaves its setup state and shows real data. Do not treat dashboard demo data as traffic. No real collection is claimed before this check.
 5. Visit `/join`, a preview URL, and a public page with measurement paused: neither collector should load. Test a query/hash URL and confirm the measured URL excludes both. Restore your own browser opt-out afterwards.
 

@@ -53,3 +53,7 @@ The static server previews content pages. Membership requests need the Vercel Fu
 ## Disclaimer
 
 22 Crack Shot is an informal hobby club for adults. Nothing here is legal, safety-certification, or gunsmithing advice. Laws vary by state, county, and town; you are responsible for knowing and following them. Shooting carries risk; participants assume responsibility for their own actions and equipment. 22 Crack Shot is not affiliated with Henry Repeating Arms, Mossberg, Savage/Stevens, Remington, or any snack brand. The club never buys, sells, or trades firearms, ammunition, or parts.
+
+## Releasing
+
+Merging to `main` does not publish the site. [Release steps and pre-merge checks](docs/releasing.md).

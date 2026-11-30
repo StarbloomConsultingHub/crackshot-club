@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  // Web Analytics is metered on Pro. Enable only after the owner approves it
-  // and enables Analytics in this project's Vercel dashboard. See docs/monitoring.md.
+  // Web Analytics is metered on Pro, so it stays off until it's turned on in the
+  // Vercel dashboard for this project. See docs/monitoring.md.
   const WEB_ANALYTICS_ENABLED = false;
   const SPEED_INSIGHTS_ENABLED = true;
   const OPT_OUT_KEY = 'crackshot-metrics-disabled';
@@ -38,7 +38,7 @@
     return clean ? { ...event, url: clean.url } : null;
   }
 
-  // This control also lets the owner exclude their own visits from reports.
+  // Also handy for keeping my own visits out of the reports.
   const toggle = document.querySelector('[data-measurement-toggle]');
   const status = document.querySelector('[data-measurement-status]');
   if (toggle && status) {
