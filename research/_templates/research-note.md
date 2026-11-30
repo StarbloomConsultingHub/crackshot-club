@@ -9,7 +9,7 @@ backs: <site files or pages this supports, or "none yet">
 
 **Question:** <the question this note answers, in one sentence>
 
-**Short answer:** <two or three sentences, with the overall confidence>
+**Answer:** <two or three sentences, with the overall confidence>
 
 ## Findings
 
