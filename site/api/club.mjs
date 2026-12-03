@@ -116,7 +116,13 @@ export default async function handler(req, res) {
   }
   try {
     const sql = neon(process.env.CLUB_DATABASE_URL);
-    if (req.method === 'GET') return await readBoard(sql, req, res);
+    if (req.method === 'GET') {
+      if (new URL(req.url, 'https://22crackshot.com').searchParams.get('view') === 'session') {
+        const member = await memberFor(sql, sessionHash(req));
+        return res.json({ signedIn: Boolean(member) });
+      }
+      return await readBoard(sql, req, res);
+    }
     const data = req.body;
     if (!data || typeof data !== 'object' || Array.isArray(data)) return res.status(400).json({ error: 'Invalid request.' });
     if (data.action === 'join' || data.action === 'signin') return await enterClub(sql, req, res, data);

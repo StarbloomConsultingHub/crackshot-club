@@ -3,7 +3,7 @@
 
   // Web Analytics is metered on Pro, so it stays off until it's turned on in the
   // Vercel dashboard for this project. See docs/monitoring.md.
-  const WEB_ANALYTICS_ENABLED = false;
+  const WEB_ANALYTICS_ENABLED = true;
   const SPEED_INSIGHTS_ENABLED = true;
   const OPT_OUT_KEY = 'crackshot-metrics-disabled';
   const productionHosts = new Set(['22crackshot.com', 'www.22crackshot.com']);

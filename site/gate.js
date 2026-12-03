@@ -42,6 +42,20 @@
 (function () {
   var button = document.querySelector('.menu-btn'), nav = document.querySelector('nav.main');
   if (!button || !nav) return;
+  var membership = nav.querySelector('a[href="/join"]:not([aria-current])');
+  if (membership) {
+    window.addEventListener('pageshow', async function () {
+      try {
+        var response = await fetch('/api/club?view=session', { cache: 'no-store' });
+        if (response.ok) {
+          var session = await response.json();
+          membership.textContent = session.signedIn ? 'My membership' : 'Join the club';
+        }
+      } catch {
+        membership.textContent = 'Join the club';
+      }
+    });
+  }
   var more = nav.querySelector('details');
   function closeMobile() {
     nav.classList.remove('open');

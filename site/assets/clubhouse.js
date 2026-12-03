@@ -58,9 +58,11 @@ function renderBoard(notes) {
 async function refresh() {
   const state = await request();
   const signedIn = state.member !== null;
+  const link = document.querySelector('nav.main a[href="/join"]');
+  if (link) link.textContent = signedIn ? 'My membership' : 'Join the club';
   element('guest-tools').hidden = signedIn;
   element('member-tools').hidden = !signedIn;
-  element('desk-heading').textContent = signedIn ? 'Welcome, ' + state.member : 'Free membership';
+  element('desk-heading').textContent = signedIn ? 'Signed in as ' + state.member : 'Free membership';
   element('desk-summary').textContent = signedIn ? 'Pull up a chair and add a note for the club.'
     : 'Choose the nickname you’d like other members to see. You’ll get a private member pass to come back with.';
   const pending = element('pending-notes');

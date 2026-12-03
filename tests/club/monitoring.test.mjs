@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const source = readFileSync(new URL('../../site/assets/monitoring.js', import.meta.url), 'utf8');
-function browser({ url = 'https://22crackshot.com/hall', paid = false, privacy = {}, stored = false, brokenStorage = false } = {}) {
+function browser({ url = 'https://22crackshot.com/hall', privacy = {}, stored = false, brokenStorage = false } = {}) {
   const scripts = [];
   const data = new Map(stored ? [['crackshot-metrics-disabled', 'yes']] : []);
   let reloads = 0;
@@ -29,20 +29,19 @@ function browser({ url = 'https://22crackshot.com/hall', paid = false, privacy =
   };
   context.window = context;
   vm.createContext(context);
-  const run = () => vm.runInContext(paid ? source.replace('const WEB_ANALYTICS_ENABLED = false;', 'const WEB_ANALYTICS_ENABLED = true;') : source, context);
+  const run = () => vm.runInContext(source, context);
   run();
   return { context, scripts, data, toggle, status, run, reloads: () => reloads };
 }
 
-test('shipping configuration loads free Speed Insights only, asynchronously and once', () => {
+test('shipping configuration loads Speed Insights and Web Analytics, asynchronously and once', () => {
   const b = browser();
-  assert.deepEqual(b.scripts.map(s => s.src), ['/_vercel/speed-insights/script.js']);
+  assert.deepEqual(b.scripts.map(s => s.src), ['/_vercel/speed-insights/script.js', '/_vercel/insights/script.js']);
   assert.equal(b.scripts[0].defer, true);
   assert.equal(b.scripts[0].referrerPolicy, 'origin');
   assert.equal(b.scripts[0].dataset.route, '/hall');
-  assert.equal(b.context.va, undefined);
   b.run();
-  assert.equal(b.scripts.length, 1);
+  assert.equal(b.scripts.length, 2);
 });
 
 test('previews, local development, membership and unknown paths never load collectors', () => {
@@ -52,14 +51,14 @@ test('previews, local development, membership and unknown paths never load colle
     'https://22crackshot.com/join', 'https://22crackshot.com/join.html?pass=secret',
     'https://22crackshot.com/404', 'https://22crackshot.com/api/club',
     'https://22crackshot.com/members/private-name',
-  ]) assert.equal(browser({ url, paid: true }).scripts.length, 0, url);
+  ]) assert.equal(browser({ url }).scripts.length, 0, url);
 });
 
 test('privacy signals, opt-out and inaccessible preferences stop both collectors', () => {
   for (const options of [
     { privacy: { globalPrivacyControl: true } }, { privacy: { doNotTrack: '1' } },
     { stored: true }, { brokenStorage: true },
-  ]) assert.equal(browser({ ...options, paid: true }).scripts.length, 0);
+  ]) assert.equal(browser({ ...options }).scripts.length, 0);
 });
 
 test('performance payload keeps measurements but strips queries and fragments', () => {
@@ -75,8 +74,8 @@ test('performance payload keeps measurements but strips queries and fragments', 
   assert.equal(filter({ url: 'https://22crackshot.com/hall' }), null);
 });
 
-test('optional visitor collector accepts page views only and redacts their URL', () => {
-  const b = browser({ paid: true });
+test('visitor collector accepts page views only and redacts their URL', () => {
+  const b = browser();
   assert.equal(b.scripts.length, 2);
   const filter = b.context.vaq[0][1];
   assert.equal(filter({ type: 'pageview', url: 'https://22crackshot.com/hall.html?email=private#exhibit' }).url, 'https://22crackshot.com/hall');
@@ -105,9 +104,9 @@ test('every HTML page includes the shared deferred loader exactly once', () => {
   });
   for (const file of walk(site)) {
     const html = readFileSync(file, 'utf8');
-    assert.equal((html.match(/<script src="\/assets\/monitoring\.js\?v=2" defer><\/script>/g) || []).length, 1, file.href);
+    assert.equal((html.match(/<script src="\/assets\/monitoring\.js\?v=3" defer><\/script>/g) || []).length, 1, file.href);
     if (html.includes('data-sponsor-')) {
-      const policy = html.indexOf('<script src="/assets/monitoring.js?v=2" defer></script>');
+      const policy = html.indexOf('<script src="/assets/monitoring.js?v=3" defer></script>');
       const sponsor = html.indexOf('<script src="/assets/sponsors.js?v=2" defer></script>');
       assert(sponsor > policy, `Measurement preference must load before sponsors: ${file.href}`);
     }
