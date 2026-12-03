@@ -1,13 +1,13 @@
 # Website monitoring
 
-Release configuration on November 29, 2026: integrated with discovery, sponsorship and Hall research updates. The Vercel team is **Starbloom / Pro**. Web Analytics is currently disabled in the project dashboard. Speed Insights is on the free tier and is awaiting its first events. The authorized release includes the free performance loader. No paid add-on or database change is required. Confirm live collection in the dashboard after release.
+The Vercel project is on Starbloom Pro. The production loader is configured for Speed Insights and basic, metered Web Analytics. The project’s Analytics tab must also be enabled before it can collect page views.
 
 ## Dashboards
 
 | What to check | Dashboard | Cost / scope |
 | --- | --- | --- |
-| Visitors, page views, popular halls and games, referrers, devices and countries | [Web Analytics](https://vercel.com/starbloomconsulting/crackshot-club/analytics) | Optional; metered on Pro. Off pending owner approval. |
-| Real Experience Score, mobile versus desktop, pages needing attention | [Speed Insights](https://vercel.com/starbloomconsulting/crackshot-club/speed-insights) | Free tier; code ready. Does not include Plus-only detailed metrics. |
+| Visitors, page views, popular halls and games, referrers, devices and countries | [Web Analytics](https://vercel.com/starbloomconsulting/crackshot-club/analytics) | Optional; metered on Pro. Page views only. |
+| Real Experience Score, mobile versus desktop, pages needing attention | [Speed Insights](https://vercel.com/starbloomconsulting/crackshot-club/speed-insights) | Performance loader active. Does not include Plus-only detailed metrics. |
 | Requests, function behavior and errors | [Observability](https://vercel.com/starbloomconsulting/crackshot-club/observability) and [Logs](https://vercel.com/starbloomconsulting/crackshot-club/logs) | Basic Observability is available at no added cost, with limited retention. Requests include bots and assets; they are not visitor counts. |
 | Hosting and analytics consumption | [Usage](https://vercel.com/starbloomconsulting/crackshot-club/usage) | Check the team total as well: Pro usage credit is shared by its projects. |
 
@@ -38,15 +38,9 @@ The loader respects Global Privacy Control and Do Not Track. Visitors can pause 
 
 Vercel page-view totals are estimates affected by browser privacy settings, blockers and JavaScript availability. They are not audited ad impressions or exact people. A game page view indicates a visit to the game, not a completed game. Membership is excluded from these client reports; confirmed membership totals should come from the club database. Sponsorship impression reporting, if separately enabled, is a distinct system that honors the same shared browser preference, Global Privacy Control and Do Not Track checks.
 
-## Activation and release
+## Release verification
 
-1. Keep this work on its branch until the applicable repository checks pass. Respect the existing deployment policy: do not assume a Git push is harmless, do not unpause or deploy as part of analytics setup.
-2. Free Speed Insights is ready in the code. Keep the project on its free tier; do not select Upgrade/Plus. It starts collecting only after an authorized production release.
-3. For visitor reports, decide whether metered Web Analytics is worth paying for. Then enable **Analytics → Enable** for `crackshot-club` (not a Plus upgrade), set `WEB_ANALYTICS_ENABLED = true` in the loader, rerun the checks, and include the change in the authorized release. Update this status note when activated.
-4. After the authorized deployment, visit a public page on the custom domain with measurement allowed. Check the browser Network panel for successful same-origin script and measurement requests. Confirm the dashboard leaves its setup state and shows real data. Do not treat dashboard demo data as traffic. No real collection is claimed before this check.
-5. Visit `/join`, a preview URL, and a public page with measurement paused: neither collector should load. Test a query/hash URL and confirm the measured URL excludes both. Restore your own browser opt-out afterwards.
-
-If Web Analytics is later enabled, update the short website measurement notice in `site/about.html` to mention visitor counts as well as performance. Recheck prices before enabling any paid feature. Existing Vercel billing/spend controls were not changed; a team-wide automatic pause could affect unrelated websites and should not be added casually.
+After an approved production release, verify that the public collector scripts load on the custom domain and that Web Analytics shows page views. Check that `/join`, previews, and browsers with measurement paused load neither collector, and that measured URLs exclude query strings and fragments.
 
 ## Maintenance
 
